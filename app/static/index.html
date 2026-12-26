@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Converter - Local MP3/MP4 Downloader</title>
+    <link rel="stylesheet" href="/static/styles.css" defer>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i data-lucide="download-cloud"></i>
+                <span>YT Converter</span>
+            </div>
+            <div class="header-actions">
+                <span id="health-badge" class="badge">Checking...</span>
+                <button id="theme-toggle" aria-label="Toggle theme">
+                    <i data-lucide="moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Error Banner -->
+        <div id="error-banner" class="banner hidden" role="alert">
+            <p id="error-message"></p>
+            <button id="error-dismiss" aria-label="Dismiss error">&times;</button>
+        </div>
+
+        <div id="main-card" class="card">
+            <!-- Step 1: Input -->
+            <section id="step-input">
+                <h2 class="step-title">Paste YouTube URL</h2>
+                <p class="step-desc">Enter a link to a YouTube video or live stream.</p>
+                <form id="url-form">
+                    <div class="input-group">
+                        <input type="text" id="url-input" placeholder="https://www.youtube.com/watch?v=..." required>
+                        <button type="button" id="paste-btn" title="Paste from clipboard">
+                            <i data-lucide="clipboard"></i>
+                        </button>
+                    </div>
+                    <div id="url-validation-msg" class="validation-msg"></div>
+                    <button type="submit" id="fetch-btn" class="btn-primary">
+                        <span class="btn-text">Fetch Video Info</span>
+                        <i data-lucide="refresh-cw"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Step 2 & 3: Preview & Options -->
+            <section id="step-options" class="hidden">
+                <div class="preview-grid">
+                    <div class="preview-thumb">
+                        <img id="video-thumb" src="" alt="Thumbnail">
+                        <div class="thumb-overlay">
+                            <span id="video-duration"></span>
+                        </div>
+                    </div>
+                    <div class="preview-info">
+                        <h3 id="video-title"></h3>
+                        <p class="uploader" id="video-uploader"></p>
+                        <div class="warning-box hidden" id="duration-warning">
+                            <i data-lucide="alert-triangle"></i>
+                            <span>This video exceeds the maximum allowed duration.</span>
+                        </div>
+                        
+                        <div class="options-body">
+                            <div class="format-selector">
+                                <button id="fmt-mp3" class="btn-toggle active" data-format="mp3">MP3</button>
+                                <button id="fmt-mp4" class="btn-toggle" data-format="mp4">MP4</button>
+                            </div>
+
+                            <div class="quality-row">
+                                <label for="quality-select">Quality:</label>
+                                <select id="quality-select"></select>
+                                <span id="quality-label" class="quality-hint"></span>
+                            </div>
+
+                            <div class="options-groups">
+                                <div id="mp3-options" class="options-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="opt-embed-metadata" checked>
+                                        <label for="opt-embed-metadata">Embed Metadata</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="opt-embed-thumbnail" checked>
+                                        <label for="opt-embed-thumbnail">Embed Thumbnail</label>
+                                    </div>
+                                </div>
+
+                                <div id="mp4-options" class="options-group hidden">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="opt-h264-compatible" checked>
+                                        <label for="opt-h264-compatible">H.264 Compatible</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="opt-mp4-metadata" checked>
+                                        <label for="opt-mp4-metadata">Embed Metadata</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="convert-btn" class="btn-primary btn-large">
+                    <span class="btn-text">Start Conversion</span>
+                    <i data-lucide="play"></i>
+                </button>
+            </section>
+
+            <!-- Step 4: Progress & Result -->
+            <section id="step-progress" class="hidden">
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span id="stage-label">Initializing...</span>
+                        <div class="progress-meta">
+                            <span id="progress-percent">0%</span>
+                            <span id="progress-speed"></span>
+                            <span id="progress-eta"></span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+                <button id="cancel-btn" class="btn-danger">
+                    <i data-lucide="x"></i> Cancel
+                </button>
+
+                <div id="result-actions" class="hidden">
+                    <hr>
+                    <div class="result-content">
+                        <a id="download-link" class="btn-success">Download File</a>
+                        <div id="file-meta" class="file-meta"></div>
+                    </div>
+                    <button id="convert-another-btn" class="btn-secondary">Convert Another</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- History Section -->
+        <section id="history-section" class="card hidden">
+            <div class="history-header">
+                <h3>Recent History</h3>
+                <button id="clear-history-btn" class="btn-text">Clear</button>
+            </div>
+            <ul id="history-list"></ul>
+        </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+</body>
+</html>
